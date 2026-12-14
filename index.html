@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ex12</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f4;
+      color: #2c3e2e;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #2d5a3c;
+      color: #ffffff;
+      text-align: center;
+      padding: 25px 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #d4e8d9;
+    }
+
+    main {
+      flex: 1;
+      padding: 35px 15px;
+    }
+
+    .promo-banner {
+      max-width: 820px;
+      margin: 0 auto 20px auto;
+      background-color: #e6f2e8;
+      border-left: 5px solid #2d5a3c;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 15px;
+      color: #1f422b;
+    }
+
+    /* 3. 表格在視窗中居中對齊、框線 */
+    table.order-table {
+      margin: 0 auto;
+      width: 90%;
+      max-width: 820px;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    table.order-table th,
+    table.order-table td {
+      border: 1px solid #b8cbbd;
+      padding: 14px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    /* 3. 標題列不同底色 */
+    table.order-table thead th {
+      background-color: #3a754c;
+      color: #ffffff;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    table.order-table tbody tr:hover {
+      background-color: #f9fcf9;
+    }
+
+    /* 5. 所有圖片相同大小 */
+    .product-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dce6de;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .product-name {
+      font-weight: bold;
+      font-size: 16px;
+      color: #1e3b26;
+    }
+
+    .product-desc {
+      display: block;
+      font-size: 12px;
+      color: #6c8070;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
+    /* 6. 數量微調方塊樣式 */
+    input[type="number"].qty-input {
+      width: 75px;
+      padding: 6px 8px;
+      font-size: 16px;
+      text-align: center;
+      border: 1px solid #8ca892;
+      border-radius: 6px;
+      color: #2c3e2e;
+    }
+
+    input[type="number"].qty-input:focus {
+      outline: none;
+      border-color: #2d5a3c;
+      box-shadow: 0 0 4px rgba(45, 90, 60, 0.3);
+    }
+
+    /* 合計列樣式 */
+    table.order-table tfoot td {
+      background-color: #ebf4ed;
+      font-weight: bold;
+      font-size: 18px;
+      color: #1e3b26;
+    }
+
+    .total-price {
+      color: #c0392b;
+      font-size: 20px;
+    }
+
+    .action-area {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    /* 8. 存檔送出按鈕樣式 */
+    .submit-btn {
+      background-color: #2d5a3c;
+      color: #ffffff;
+      border: none;
+      padding: 12px 32px;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.25s, transform 0.1s;
+      box-shadow: 0 4px 10px rgba(45, 90, 60, 0.25);
+    }
+
+    .submit-btn:hover {
+      background-color: #21452d;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 10. 頁尾不同底色 */
+    footer {
+      background-color: #1b3624;
+      color: #e0ece3;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-seedling"></i> 訂購表單</h1>
+  </header>
+
+  <main>
+
+    <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-tag"></i> 品名</th>
+            <th><i class="fa-regular fa-image"></i> 圖片</th>
+            <th><i class="fa-solid fa-dollar-sign"></i> 單價</th>
+            <th><i class="fa-solid fa-arrow-up-9-1"></i> 數量</th>
+            <th><i class="fa-solid fa-calculator"></i> 小計</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr class="product-row">
+            <td class="product-name">
+              葡萄
+            </td>
+            <td>
+              <img src='pic1.jpg' height=150px width=200px>
+            </td>
+            <td>NT$ <span class="unit-price">300</span></td>
+            <td>
+      
+              <input type="number" class="qty-input" name="qty_monstera" min="0" max="999" value="0" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td>NT$ <span class="subtotal">0</span></td>
+          </tr>
+
+          
+          <tr class="product-row">
+            <td class="product-name">
+              荔枝
+            </td>
+            <td>
+              <img src='pic2.jpg' height=150px width=200px>
+            </td>
+            <td>NT$ <span class="unit-price">150</span></td>
+            <td>
+              <input type="number" class="qty-input" name="qty_succulent" min="0" max="999" value="0" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td>NT$ <span class="subtotal">0</span></td>
+          </tr>
+
+      
+          <tr class="product-row">
+            <td class="product-name">
+              西瓜
+            </td>
+            <td>
+              <img src='pic3.jpg' height=150px width=200px>
+            </td>
+            <td>NT$ <span class="unit-price">250</span></td>
+            <td>
+              <input type="number" class="qty-input" name="qty_terrarium" min="0" max="999" value="0" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td>NT$ <span class="subtotal">0</span></td>
+          </tr>
+
+        
+        </tbody>
+        <tfoot>
+         
+          <tr>
+            <td colspan="4" style="text-align: right; padding-right: 20px;">
+              <i class="fa-solid fa-cart-shopping"></i> 訂單總金額（合計）：
+            </td>
+            <td class="total-price">NT$ <span id="grandTotal">0</span></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- 8. 存檔送出按鈕（含圖示） -->
+      <div class="action-area">
+        <button type="submit" class="submit-btn">
+          <i class="fa-solid fa-floppy-disk"></i> 存檔送出
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 10. 頁尾不同底色，自己的學號姓名（請依實際資料修改） -->
+  <footer>
+    <i class="fa-solid fa-user-graduate"></i> 學號：4B455021 ｜ 姓名：鄧子瑜 &nbsp;&copy; 2026 水果店
+  </footer>
+
+  <script>
+    // 7. 當數量變動時，自動更新小計與合計
+    function calculateTotal() {
+      const rows = document.querySelectorAll('.product-row');
+      let grandTotal = 0;
+
+      rows.forEach(row => {
+        const unitPrice = parseInt(row.querySelector('.unit-price').textContent, 10);
+        const qtyInput = row.querySelector('.qty-input');
+        let qty = parseInt(qtyInput.value, 10);
+
+        // 確保數值維持在 0 ~ 999 之間
+        if (isNaN(qty) || qty < 0) {
+          qty = 0;
+        } else if (qty > 999) {
+          qty = 999;
+          qtyInput.value = 999;
+        }
+
+        const subtotal = unitPrice * qty;
+        row.querySelector('.subtotal').textContent = subtotal.toLocaleString();
+        grandTotal += subtotal;
+      });
+
+      document.getElementById('grandTotal').textContent = grandTotal.toLocaleString();
+    }
+
+    // 送出表單時的提示互動
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+      const totalText = document.getElementById('grandTotal').textContent;
+      if (totalText === '0') {
+        alert('您尚未選購任何商品，請至少選擇 1 件商品再送出訂單！');
+        return;
+      }
+      alert('訂單已成功存檔送出！\n本次訂購總金額為：NT$ ' + totalText + ' 元。');
+    }
+
+    // 頁面載入時先執行一次計算以確保初始金額正確
+    window.onload = calculateTotal;
+  </script>
+
+</body>
+</html>
